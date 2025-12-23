@@ -1,0 +1,70 @@
+<% layout('../partials/layout') -%>
+<div class="right_col" role="main">
+    <div class="">
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Add Order Tool</h2>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <form id="orderToolForm" action="/MasterOrderTools/AddSubmit" method="post" enctype="multipart/form-data" class="form-horizontal form-label-left" onsubmit="convertPrice()">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="toolsImage">Upload Tool Image</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="file" id="toolsImage" name="toolsImage" class="form-control col-md-7 col-xs-12" accept="image/*">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="toolPartNumber">Tool Part Number</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="text" id="toolPartNumber" name="toolPartNumber" required="required" class="form-control col-md-7 col-xs-12">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="toolName">Tool Name</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="text" id="toolName" name="toolName" required="required" class="form-control col-md-7 col-xs-12">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="price">Price</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12 input-group">
+                                    <input type="number" id="price" name="price" required="required" class="form-control col-md-7 col-xs-12" aria-describedby="price-addon">
+                                    <span class="input-group-addon" id="price-addon">.000 rupiah</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="stock">Stock</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="number" id="stock" name="stock" required="required" class="form-control col-md-7 col-xs-12">
+                                </div>
+                            </div>
+                            <div class="ln_solid"></div>
+                            <div class="form-group">
+                                <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+                                    <button type="submit" class="btn btn-success">Submit</button>
+                                    <button type="button" class="btn btn-primary" onclick="window.location.href='/MasterOrderTools/Index'">Cancel</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function convertPrice() {
+        var priceInput = document.getElementById('price');
+        var priceValue = parseFloat(priceInput.value);
+        if (!isNaN(priceValue)) {
+            priceInput.value = priceValue * 1000;
+        }
+    }
+</script>
+
+<%- partial('../partials/footer') %>

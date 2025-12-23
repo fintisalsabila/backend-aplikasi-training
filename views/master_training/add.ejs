@@ -1,0 +1,117 @@
+<% layout('../partials/layout') -%>
+<div class="right_col" role="main">
+    <div class="">
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Master Training<small>add</small></h2>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <form id="trainingForm" action="/MasterTraining/AddSubmit" method="post" class="form-horizontal form-label-left">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="trainingName">Nama Training</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="text" id="trainingName" name="trainingName" required="required" class="form-control col-md-7 col-xs-12">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="participant">Jumlah Peserta</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="number" id="participant" name="participant" required="required" class="form-control col-md-7 col-xs-12" min="1">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="trainingStartDate">Periode Awal</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="date" id="trainingStartDate" name="trainingStartDate" required="required" class="form-control col-md-7 col-xs-12">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="trainingEndDate">Periode Akhir</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="date" id="trainingEndDate" name="trainingEndDate" required="required" class="form-control col-md-7 col-xs-12">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="modulName">Pilih Modul</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <% modules.forEach(function(modul) { %>
+                                        <div class="checkbox">
+                                            <label>
+                                                <input type="checkbox" name="modulName" value="<%= modul.modulName %>"> <%= modul.modulName %>
+                                            </label>
+                                        </div>
+                                    <% }); %>
+                                </div>
+                            </div>
+                            <div class="ln_solid"></div>
+                            <div class="form-group">
+                                <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+                                    <button type="submit" class="btn btn-success">Submit</button>
+                                    <button type="button" class="btn btn-primary" onclick="window.location.href='/MasterTraining/Index'">Cancel</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <%- partial('../partials/footer') %>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('#trainingForm').on('submit', function(e) {
+            var isValid = true;
+            var errorMessage = '';
+
+            var trainingName = $('#trainingName').val().trim();
+            var participant = $('#participant').val().trim();
+            var trainingStartDate = $('#trainingStartDate').val().trim();
+            var trainingEndDate = $('#trainingEndDate').val().trim();
+            var modulNames = $('input[name="modulName"]:checked').map(function() {
+                return $(this).val();
+            }).get();
+
+            if (trainingName === '') {
+                errorMessage += 'Nama Training harus diisi.\n';
+                isValid = false;
+            }
+
+            if (participant === '' || participant <= 0) {
+                errorMessage += 'Participant harus lebih dari 0.\n';
+                isValid = false;
+            }
+
+            if (trainingStartDate === '') {
+                errorMessage += 'Tanggal Mulai harus diisi.\n';
+                isValid = false;
+            }
+
+            if (trainingEndDate === '') {
+                errorMessage += 'Tanggal Selesai harus diisi.\n';
+                isValid = false;
+            }
+
+            if (modulName === '') {
+                errorMessage += 'Nama Modul harus dipilih.\n';
+                isValid = false;
+            }
+
+            if (!isValid) {
+                alert(errorMessage);
+                e.preventDefault();
+            }
+        });
+
+        $('#trainingStartDate').on('change', function() {
+            var startDate = $(this).val();
+            $('#trainingEndDate').attr('min', startDate);
+        });
+    });
+</script>

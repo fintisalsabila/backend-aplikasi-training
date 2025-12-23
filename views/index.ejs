@@ -1,0 +1,199 @@
+<% layout('./partials/layout') -%>
+    <script type="text/javascript">
+        $().ready(function() {
+            if (document.referrer != '<%= link %>') {
+                history.pushState(null, null, '/');
+                window.addEventListener('popstate', function() {
+                    history.pushState(null, null, '/');
+                });
+            }
+        });
+    </script>
+    <form action="/dashboard" method="post" enctype="multipart/form-data" id="demo-form2" data-parsley-validate class="form-horizontal form-label-left" novalidate>
+        <div class="right_col" role="main">
+            <div id="alertSuccess" class="alert alert-success alert-dismissible fade in" role="alert" style="display: none;">
+                <a href="/Dashboard/Index" type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span>
+                            </a>
+                <%- JSON.stringify(message) %>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <h3>Web Console Wanda FLP Ahass</h3>
+                </div>
+            </div>
+            <br />
+
+            <div class="row">
+        <div class="col-md-6">
+            <h4>Training Participants Overview</h4>
+            <canvas id="participantChart"></canvas>
+        </div>
+        <div class="col-md-6">
+            <h4>Total Trainings Over Time</h4>
+            <canvas id="totalTrainingsChart"></canvas>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Training Locations</h4>
+            <canvas id="locationChart"></canvas>
+        </div>
+        <div class="col-md-6">
+            <h4>Training Types</h4>
+            <canvas id="typeChart"></canvas>
+        </div>
+    </div>
+</div>
+            <%- partial('partials/footer') %>
+        </div>
+    </form>
+
+    <script src="../js/chartjs/chart.min_28.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/maps/jquery-jvectormap-2.0.3.css" />
+
+    <script>
+        window.onload = function() {
+            what();
+
+            function what() {
+                document.getElementById('branch').innerHTML = <%- JSON.stringify(branch_name) %>;;
+            };
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            let myVar = <%- JSON.stringify(message) %>;
+            if (myVar != null) {
+                document.getElementById('alertSuccess').style.display = 'block';
+            }
+        });
+    </script>
+
+<script src="../js/chartjs/chart.min_28.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Fetch data for Participant Overview Chart
+        fetch('/MasterTraining/Stats')
+            .then(response => response.json())
+            .then(data => {
+                const labels = data.map(item => item.training_name);
+                const participantData = data.map(item => item.participant_count);
+                const completionData = data.map(item => item.completed_count);
+    
+                const ctx = document.getElementById('participantChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Participants',
+                            data: participantData,
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Completed',
+                            data: completionData,
+                            backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            })
+            .catch(error => console.error('Error fetching participant data:', error));
+    
+        // Fetch data for Total Trainings Over Time Chart
+        fetch('/MasterTraining/TrainingCountOverTime')
+            .then(response => response.json())
+            .then(data => {
+                const labels = data.map(item => item.month);
+                const trainingCounts = data.map(item => item.total_trainings);
+    
+                const ctx2 = document.getElementById('totalTrainingsChart').getContext('2d');
+                new Chart(ctx2, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Total Trainings',
+                            data: trainingCounts,
+                            backgroundColor: 'rgba(153, 102, 255, 0.6)',
+                            borderColor: 'rgba(153, 102, 255, 1)',
+                            borderWidth: 2,
+                            fill: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            })
+            .catch(error => console.error('Error fetching training count data:', error));
+    
+        // Fetch data for Training Locations Chart
+        fetch('/MasterTraining/TrainingLocations')
+            .then(response => response.json())
+            .then(data => {
+                const labels = data.map(item => item.location);
+                const locationCounts = data.map(item => item.training_count);
+    
+                const ctx3 = document.getElementById('locationChart').getContext('2d');
+                new Chart(ctx3, {
+                    type: 'pie',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Training Locations',
+                            data: locationCounts,
+                            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'],
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            })
+            .catch(error => console.error('Error fetching location data:', error));
+    
+        // Fetch data for Training Types Chart
+        fetch('/MasterTraining/TrainingTypes')
+            .then(response => response.json())
+            .then(data => {
+                const labels = data.map(item => item.type);
+                const typeCounts = data.map(item => item.training_count);
+    
+                const ctx4 = document.getElementById('typeChart').getContext('2d');
+                new Chart(ctx4, {
+                    type: 'pie',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Training Types',
+                            data: typeCounts,
+                            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0'],
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            })
+            .catch(error => console.error('Error fetching type data:', error));
+    });
+    </script>

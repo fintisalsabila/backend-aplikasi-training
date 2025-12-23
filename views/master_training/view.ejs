@@ -1,0 +1,100 @@
+<% layout('../partials/layout') -%>
+<div class="right_col" role="main">
+    <div class="">
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Master Training<small>detail</small></h2>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="trainingName">Nama Training:</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <label class="view-label col-md-7" for="trainingName"><%= data.trainingName %></label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="participant">Jumlah Peserta:</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <label class="view-label col-md-7" for="participant"><%= data.participant %></label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="trainingStartDate">Periode Awal:</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <label class="view-label col-md-7" for="trainingStartDate">
+                                        <% 
+                                            var startDate = new Date(data.trainingStartDate);
+                                            var startDateString = startDate.getDate() + '/' + (startDate.getMonth() + 1) + '/' + startDate.getFullYear();
+                                        %>
+                                        <%= startDateString %>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="trainingEndDate">Periode Akhir:</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <label class="view-label col-md-7" for="trainingEndDate">
+                                        <% 
+                                            var endDate = new Date(data.trainingEndDate);
+                                            var endDateString = endDate.getDate() + '/' + (endDate.getMonth() + 1) + '/' + endDate.getFullYear();
+                                        %>
+                                        <%= endDateString %>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="modulNames">Nama Modul:</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <label class="view-label col-md-7" for="modulNames"><%= modulNames.join(', ') %></label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="fileUploads">File Uploads:</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <% files.forEach(function(file) { %>
+                                        <div>
+                                            <label class="view-label col-md-7" for="fileUploads"><%= file.modulName %></label>
+                                            <button type="button" class="btn btn-success download-btn" data-file-url="<%= file.fileUpload %>">Download</button>
+                                            <br>
+                                            <button type="button" class="btn btn-info view-btn" data-file-url="<%= file.fileUpload %>">Lihat</button>
+                                        </div>
+                                    <% }) %>
+                                </div>
+                            </div>
+                            <div class="ln_solid"></div>
+                            <div class="form-group">
+                                <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+                                    <a type="submit" class="btn btn-primary" href="/MasterTraining/Index">Back</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- footer content -->
+    <%- partial('../partials/footer') %>
+    <!-- /footer content -->
+</div>
+
+<script>
+    document.querySelectorAll('.download-btn').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var fileUrl = this.getAttribute('data-file-url');
+            window.location.href = '/MasterTraining/Download/' + fileUrl;
+        });
+    });
+
+    document.querySelectorAll('.view-btn').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var fileUrl = this.getAttribute('data-file-url');
+            window.open('/MasterTraining/ViewPDF/' + fileUrl, '_blank');
+        });
+    });
+</script>

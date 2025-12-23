@@ -1,0 +1,118 @@
+<% layout('../partials/layout') -%>
+<div class="right_col" role="main">
+    <div id="alertSuccess" class="alert alert-success alert-dismissible fade in" role="alert" style="display: none;">
+        <a href="/MasterOrderTools/Index" type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></a>
+        <%- JSON.stringify(message) %>
+    </div>
+    <div class="">
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Master Order Tools</h2>
+                        <div class="clearfix"></div>
+                    </div>
+                    <a type="button" class="btn btn-dark" href="/MasterOrderTools/Add">Add Order Tools</a>
+                    <a type="button" class="btn btn-success" href="/MasterOrderTools/ExportPDF">PDF</a>
+                    <a type="button" class="btn btn-success" href="/MasterOrderTools/ExportExcel">Excel</a>
+
+                    <div class="x_content">
+                        <table id="datatable-ordertools" class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Gambar Tool</th>
+                                    <th>Nomor Part</th>
+                                    <th>Nama Tool</th>
+                                    <th>Harga</th>
+                                    <th>Stok</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% data.forEach(function(row, index) { %>
+                                    <tr>
+                                        <td><%= index + 1 %></td>
+                                        <td><img src="<%= row.toolsImage %>" alt="Tool Image" style="width: 100px; height: auto;"></td>
+                                        <td><%= row.toolPartNumber %></td>
+                                        <td><%= row.toolName %></td>
+                                        <td><%= row.price %></td>
+                                        <td><%= row.stock %></td>
+                                        <td>
+                                            <a href="/MasterOrderTools/View?id=<%= row.IdOrderTool %>" class="btn btn-primary btn-xs">View</a>
+                                            <a href="/MasterOrderTools/Edit?id=<%= row.IdOrderTool %>" class="btn btn-info btn-xs">Edit</a>
+                                            <a href="/MasterOrderTools/Delete?id=<%= row.IdOrderTool %>" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this tool?')">Delete</a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%- partial('../partials/footer') %>
+</div>
+
+<script>
+    $(document).ready(function() {
+        let message = <%- JSON.stringify(message) %>;
+        if (message) {
+            document.getElementById('alertSuccess').style.display = 'block';
+        }
+        
+        $('#datatable-ordertools').DataTable({
+            "dom": "Bfrtip",
+            "buttons": [
+                { 
+                    extend: "copy", 
+                    className: "btn-sm",
+                    title: 'Data Order Tools',
+                    exportOptions: {
+                        columns: ':not(:last-child)'
+                    }
+                },
+                { 
+                    extend: "csv", 
+                    className: "btn-sm",
+                    title: 'Data Order Tools',
+                    exportOptions: {
+                        columns: ':not(:last-child)'
+                    }
+                },
+                // { 
+                //     extend: "excel", 
+                //     className: "btn-sm",
+                //     title: 'Data Order Tools',
+                //     exportOptions: {
+                //         columns: ':not(:last-child)'
+                //     }
+                // },
+                // { 
+                //     extend: "pdf", 
+                //     className: "btn-sm",
+                //     title: 'Data Order Tools',
+                //     exportOptions: {
+                //         columns: ':not(:last-child)'
+                //     }
+                // },
+                { 
+                    extend: "print", 
+                    className: "btn-sm",
+                    title: 'Data Order Tools',
+                    exportOptions: {
+                        columns: ':not(:last-child)'
+                    }
+                }
+            ],
+            "responsive": true,
+            "aaSorting": [],
+            "language": {
+                "search": "Search:",
+                "lengthMenu": "Show _MENU_ tools"
+            }
+        });
+    });
+</script>

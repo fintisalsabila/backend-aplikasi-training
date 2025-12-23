@@ -1,0 +1,48 @@
+<% layout('../partials/layout') -%>
+<link rel="stylesheet" type="text/css" href="../css/pagination.css" />
+<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha384-nvAa0+6Qg9clwYCGGPpDQLVpLNn0fRaROjHqs13t4Ggj3Ez50XnGQqc/r8MhnRDZ" crossorigin="anonymous"></script>
+
+<div class="right_col" role="main">
+    <div class="">
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Master Modul<small>edit</small></h2>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <form action="/MasterModul/EditSubmit/<%= data.IdModul %>" method="post" id="demo-form2" data-parsley-validate class="form-horizontal form-label-left" enctype="multipart/form-data" novalidate>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="modulName">Nama Modul</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="text" id="modulName" name="modulName" required="required" class="form-control col-md-7 col-xs-12" value="<%= data.modulName %>">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="fileUpload">File Upload</label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <input type="file" id="fileUpload" name="fileUpload" required="required" class="form-control col-md-7 col-xs-12">
+                                    <input type="hidden" name="oldFile" value="<%= data.fileUpload %>">
+                                    <a href="/uploads/<%= data.fileUpload %>" target="_blank"><%= data.fileUpload %></a>
+                                </div>
+                            </div>
+                            <div class="ln_solid"></div>
+                            <div class="form-group">
+                                <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+                                    <button type="submit" class="btn btn-success">Submit</button>
+                                    <button type="reset" class="btn btn-primary">Reset</button>
+                                    <a href="/MasterModul/Index" class="btn btn-danger">Cancel</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%- partial('../partials/footer') %>
+</div>
+
+<script src="../js/pagination.js"></script>
